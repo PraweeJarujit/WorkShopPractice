@@ -1,0 +1,44 @@
+%% นำโค้ดนี้ไปวางใน mermaid.live %%
+erDiagram
+    %% ตาราง Fact (Fact Table)
+    FACT_SALES {
+        TEXT sale_id PK "รหัสการขาย (Primary Key)"
+        INTEGER location_id FK "รหัสสถานที่ (Foreign Key)"
+        INTEGER product_id FK "รหัสสินค้า (Foreign Key)"
+        INTEGER date_id FK "รหัสวันที่ (Foreign Key)"
+        INTEGER quantity "จำนวนที่ขาย"
+        REAL unit_price "ราคาต่อหน่วย"
+        REAL discount_percent "เปอร์เซ็นต์ส่วนลด"
+        REAL total_amount "ยอดรวมสุทธิ"
+    }
+
+    %% ตารางมิติ (Dimension Tables)
+    DIM_LOCATION {
+        INTEGER location_id PK "Surrogate Key"
+        TEXT store_code UK "รหัสสาขา (Natural Key)"
+        TEXT branch "ชื่อสาขา"
+        TEXT province "จังหวัด"
+        TEXT region "ภูมิภาค"
+    }
+
+    DIM_PRODUCT {
+        INTEGER product_id PK "Surrogate Key"
+        TEXT product_name UK "ชื่อสินค้า (Natural Key)"
+        TEXT category "หมวดหมู่สินค้า"
+    }
+
+    DIM_DATE {
+        INTEGER date_id PK "YYYYMMDD (Surrogate Key)"
+        TEXT full_date UK "วันที่เต็ม"
+        INTEGER day "วันที่"
+        INTEGER month "เดือน (ตัวเลข)"
+        TEXT month_name "ชื่อเดือน"
+        TEXT quarter "ไตรมาส (Q1-Q4)"
+        INTEGER year "ปี ค.ศ."
+    }
+
+    %% ความสัมพันธ์ (Relationships)
+    %% ตาราง Fact เชื่อมกับ Dimension แบบ Many-to-One
+    FACT_SALES }|--|| DIM_LOCATION : "ขายที่สาขา"
+    FACT_SALES }|--|| DIM_PRODUCT : "ขายสินค้า"
+    FACT_SALES }|--|| DIM_DATE : "ขายเมื่อวันที่"
